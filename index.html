@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHRONOS MPM: jelly, snow, water, sand and lava in one solver</title>
+    <meta name="description" content="A material point method physics playground that runs in the browser. Jelly, snow, water, sand and lava collide in one solver." />
+    <meta name="theme-color" content="#14181a" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <h1>CHRONOS MPM</h1>
+      <nav id="scenes" aria-label="Scenes"></nav>
+      <a href="https://github.com/yassinsolim/chronos-mpm-web">Source</a>
+    </header>
+
+    <main>
+      <section class="rail" aria-label="Tools">
+        <div id="tools" class="stack" role="group" aria-label="Tool"></div>
+        <p id="tool-hint" class="hint"></p>
+        <div id="paint-options" class="stack sub" role="group" aria-label="Material"></div>
+        <div id="sling-options" class="stack sub" role="group" aria-label="Shape"></div>
+        <div id="wall-options" class="pair sub" role="group" aria-label="Wall mode"></div>
+        <label id="size-field" class="field">Size
+          <input id="size" type="range" min="0.25" max="1.2" step="0.05" value="0.5" />
+        </label>
+      </section>
+
+      <section class="stage" aria-label="Simulation">
+        <div class="chamber">
+          <canvas id="view" aria-label="Simulation chamber. Use the selected tool with a mouse or a finger."></canvas>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <p id="notice" role="status"></p>
+          <div id="failure" role="alert" hidden>
+            <h2>The simulation could not start</h2>
+            <p></p>
+          </div>
+        </div>
+        <dl class="telemetry">
+          <div><dt>Particles</dt><dd id="t-particles">0</dd></div>
+          <div><dt>Substep</dt><dd id="t-substep">0</dd></div>
+          <div><dt>Max von Mises</dt><dd id="t-stress">0</dd></div>
+          <div><dt>Kinetic energy</dt><dd id="t-energy">0</dd></div>
+          <div><dt>Sim speed</dt><dd id="t-speed">0</dd></div>
+          <div><dt>FPS</dt><dd id="t-fps">0</dd></div>
+        </dl>
+        <p id="scene-hint" class="hint"></p>
+      </section>
+
+      <section class="panel" aria-label="Settings">
+        <fieldset>
+          <legend>View</legend>
+          <div id="views" class="stack"></div>
+          <div id="legend" hidden>
+            <div id="legend-bar"></div>
+            <span id="legend-low"></span><span id="legend-high"></span>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Time</legend>
+          <div id="speeds" class="pair"></div>
+          <div class="pair">
+            <button id="pause" type="button" aria-keyshortcuts="Space">Pause</button>
+            <button id="step" type="button" aria-keyshortcuts=".">Step</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Gravity</legend>
+          <div id="gravity" class="pair"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Machines and walls</legend>
+          <div class="pair">
+            <button id="press" type="button">Press</button>
+            <button id="wheel" type="button">Paddle wheel</button>
+            <button id="sticky" type="button">Sticky walls</button>
+          </div>
+        </fieldset>
+        <label class="field">Particle budget
+          <select id="budget"></select>
+        </label>
+        <div class="pair actions">
+          <button id="reset" type="button">Reset</button>
+          <button id="clear" type="button">Clear</button>
+          <button id="snapshot" type="button">Save PNG</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
