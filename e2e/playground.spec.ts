@@ -42,7 +42,7 @@ async function open(page: Page): Promise<void> {
 /** Waits until `seconds` of simulated time have passed, however slow the machine is. */
 async function simulate(page: Page, seconds: number): Promise<void> {
   const start = await page.evaluate(() => window.chronos!.sim.time);
-  await page.waitForFunction((t) => window.chronos!.sim.time >= t, start + seconds, { timeout: 90_000 });
+  await page.waitForFunction((t) => window.chronos!.sim.time >= t, start + seconds, { timeout: 0 });
 }
 
 const state = (page: Page) =>

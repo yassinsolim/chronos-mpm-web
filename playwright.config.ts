@@ -8,12 +8,13 @@ export default defineConfig({
   testDir: 'e2e',
   // One page at a time: the tests measure frame rates.
   workers: 1,
-  timeout: 120_000,
+  timeout: gpu ? 120_000 : 300_000,
   forbidOnly: !!process.env.GITHUB_ACTIONS,
   reporter: [['list']],
   use: {
     baseURL: url ?? 'http://127.0.0.1:4391/',
-    viewport: { width: 1600, height: 900 },
+    // Software WebGL is limited by pixels, and simulated time slows down with the frame rate.
+    viewport: gpu ? { width: 1600, height: 900 } : { width: 1000, height: 640 },
     trace: 'retain-on-failure',
     launchOptions: {
       args: gpu
